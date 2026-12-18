@@ -31,6 +31,7 @@ app.use("/api/donors", require("./routes/donorRoutes"));
 app.use("/api/blood-banks", require("./routes/bloodBankRoutes"));
 app.use("/api/inventory", require("./routes/inventoryRoutes"));
 app.use("/api/admin", require("./routes/adminRoutes"));
+app.use("/api/chat", require("./routes/chatRoutes"));
 
 // Fallback error handler
 app.use(errorHandler);

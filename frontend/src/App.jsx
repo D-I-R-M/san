@@ -7,6 +7,7 @@ import { ToastProvider } from "./context/ToastContext";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ProtectedRoute from "./components/ProtectedRoute";
+import ChatWidget from "./components/ChatWidget";
 
 // Public Pages
 import HomePage from "./pages/HomePage";
@@ -234,6 +235,7 @@ export default function App() {
                 </Routes>
               </main>
               <Footer />
+              <ChatWidget />
             </div>
           </Router>
         </ToastProvider>
