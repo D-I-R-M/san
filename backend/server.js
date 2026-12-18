@@ -11,6 +11,10 @@ connectDB();
 
 const app = express();
 
+// Behind a reverse proxy (e.g. Render) req.ip would otherwise be the proxy's address for
+// every visitor, so the chat rate limit would be shared by everyone.
+app.set("trust proxy", 1);
+
 // Global Middleware
 app.use(cors());
 app.use(express.json());
