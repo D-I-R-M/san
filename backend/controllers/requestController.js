@@ -2,6 +2,7 @@ const mongoose = require("mongoose");
 const BloodRequest = require("../models/BloodRequest");
 const Donor = require("../models/Donor");
 const { isCompatible } = require("../utils/bloodCompatibility");
+const { dispatchAlerts, resolveDonor, summarizeAlerts, publicRequest } = require("../services/alertService");
 
 // In-memory fallback repository when MongoDB server is not running
 let inMemoryRequests = [
@@ -51,6 +52,8 @@ exports.createRequest = async (req, res, next) => {
       contactEmail,
       clinicalReason,
       notes,
+      lat,
+      lng,
     } = req.body;
 
     const requestId = "REQ-" + Math.floor(100000 + Math.random() * 900000);
@@ -75,12 +78,33 @@ exports.createRequest = async (req, res, next) => {
       createdAt: new Date(),
     };
 
+    // Optional hospital coordinates improve donor ranking (used for matching only)
+    const matchInput = { ...requestObj };
+    if (lat != null && lng != null) {
+      matchInput.lat = Number(lat);
+      matchInput.lng = Number(lng);
+    }
+
+    // Alert compatible donors. A failure here must never block the request itself.
+    let alerts = [];
+    try {
+      alerts = await dispatchAlerts(matchInput);
+    } catch (alertErr) {
+      console.warn(`[Alerts]: matching failed for ${requestId}: ${alertErr.message}`);
+    }
+
     if (mongoose.connection.readyState === 1) {
+      requestObj.alerts = alerts;
       const newRequest = await BloodRequest.create(requestObj);
-      return res.status(201).json({ success: true, request: newRequest });
+      return res
+        .status(201)
+        .json({ success: true, request: publicRequest(newRequest), alertSummary: summarizeAlerts(alerts) });
     } else {
+      requestObj.alerts = alerts;
       inMemoryRequests.unshift(requestObj);
-      return res.status(201).json({ success: true, request: requestObj });
+      return res
+        .status(201)
+        .json({ success: true, request: publicRequest(requestObj), alertSummary: summarizeAlerts(alerts) });
     }
   } catch (err) {
     next(err);
@@ -99,13 +123,13 @@ exports.getRequests = async (req, res, next) => {
       if (status) query.status = status;
 
       const requests = await BloodRequest.find(query).sort({ createdAt: -1 });
-      return res.json({ success: true, count: requests.length, requests });
+      return res.json({ success: true, count: requests.length, requests: requests.map(publicRequest) });
     } else {
       let filtered = [...inMemoryRequests];
       if (group) filtered = filtered.filter((r) => r.bloodGroup === group);
       if (urgency) filtered = filtered.filter((r) => r.urgency === urgency);
       if (status) filtered = filtered.filter((r) => r.status === status);
-      return res.json({ success: true, count: filtered.length, requests: filtered });
+      return res.json({ success: true, count: filtered.length, requests: filtered.map(publicRequest) });
     }
   } catch (err) {
     next(err);
@@ -122,7 +146,7 @@ exports.getRequestById = async (req, res, next) => {
       if (!request) {
         return res.status(404).json({ success: false, message: "Request not found" });
       }
-      return res.json({ success: true, request });
+      return res.json({ success: true, request: publicRequest(request) });
     } else {
       const request = inMemoryRequests.find(
         (r) => r.requestId === req.params.id || r._id === req.params.id || r.id === req.params.id
@@ -130,7 +154,7 @@ exports.getRequestById = async (req, res, next) => {
       if (!request) {
         return res.status(404).json({ success: false, message: "Request not found" });
       }
-      return res.json({ success: true, request });
+      return res.json({ success: true, request: publicRequest(request) });
     }
   } catch (err) {
     next(err);
@@ -162,6 +186,115 @@ exports.updateRequestStatus = async (req, res, next) => {
       if (assignedDonor) inMemoryRequests[idx].assignedDonor = assignedDonor;
       return res.json({ success: true, request: inMemoryRequests[idx] });
     }
+  } catch (err) {
+    next(err);
+  }
+};
+
+// ---------------------------------------------------------------------------
+// Donor alerts
+// ---------------------------------------------------------------------------
+
+const findRequestForUpdate = async (id) => {
+  if (mongoose.connection.readyState === 1) return BloodRequest.findOne({ requestId: id });
+  return inMemoryRequests.find((r) => r.requestId === id) || null;
+};
+
+// Requests this donor was alerted about (or answered), newest first
+exports.getMyAlerts = async (req, res, next) => {
+  try {
+    const donor = await resolveDonor(req.user);
+    if (!donor) return res.json({ success: true, alerts: [] });
+    const donorId = String(donor._id);
+
+    let requests;
+    if (mongoose.connection.readyState === 1) {
+      requests = await BloodRequest.find({ "alerts.donorId": donorId }).sort({ createdAt: -1 }).limit(50);
+    } else {
+      requests = inMemoryRequests.filter((r) => (r.alerts || []).some((a) => a.donorId === donorId));
+    }
+
+    const alerts = requests.map((r) => {
+      const mine = (r.alerts || []).find((a) => a.donorId === donorId);
+      return {
+        requestId: r.requestId,
+        bloodGroup: r.bloodGroup,
+        unitsRequired: r.unitsRequired,
+        hospitalName: r.hospitalName,
+        hospitalCity: r.hospitalCity,
+        hospitalArea: r.hospitalArea,
+        urgency: r.urgency,
+        requestStatus: r.status,
+        contactPhone: r.contactPhone,
+        createdAt: r.createdAt,
+        myStatus: mine.status,
+        sentAt: mine.sentAt,
+        respondedAt: mine.respondedAt || null,
+        distanceKm: mine.distanceKm ?? null,
+      };
+    });
+
+    res.json({ success: true, count: alerts.length, alerts });
+  } catch (err) {
+    next(err);
+  }
+};
+
+// Donor answers an alert: { response: "accept" | "decline" }
+exports.respondToRequest = async (req, res, next) => {
+  try {
+    const { response } = req.body;
+    if (response !== "accept" && response !== "decline") {
+      return res.status(400).json({ success: false, message: 'response must be "accept" or "decline"' });
+    }
+
+    const donor = await resolveDonor(req.user);
+    if (!donor) {
+      return res.status(403).json({ success: false, message: "Only registered donors can respond to requests" });
+    }
+
+    const request = await findRequestForUpdate(req.params.id);
+    if (!request) return res.status(404).json({ success: false, message: "Request not found" });
+
+    if (!isCompatible(donor.bloodGroup, request.bloodGroup)) {
+      return res
+        .status(400)
+        .json({ success: false, message: `Your blood group (${donor.bloodGroup}) is not compatible with this request` });
+    }
+
+    const donorId = String(donor._id);
+    const alerts = request.alerts || [];
+    let entry = alerts.find((a) => a.donorId === donorId);
+    if (!entry) {
+      // Donor found the request on their own (not alerted); record it the same way
+      entry = {
+        donorId,
+        donorName: donor.name,
+        bloodGroup: donor.bloodGroup,
+        area: donor.area || "",
+        distanceKm: null,
+        status: "sent",
+        emailStatus: "none",
+        sentAt: new Date().toISOString(),
+      };
+      alerts.push(entry);
+    }
+
+    entry.status = response === "accept" ? "accepted" : "declined";
+    entry.respondedAt = new Date().toISOString();
+
+    if (response === "accept") {
+      if (request.status === "requested" || request.status === "matching") request.status = "found";
+      if (!request.assignedDonor) {
+        request.assignedDonor = mongoose.isValidObjectId(donorId) ? donorId : { _id: donorId, name: donor.name };
+      }
+    }
+
+    request.alerts = alerts;
+    if (typeof request.markModified === "function") request.markModified("alerts");
+    if (typeof request.save === "function") await request.save();
+
+    res.json({ success: true, myStatus: entry.status, request: publicRequest(request) });
   } catch (err) {
     next(err);
   }

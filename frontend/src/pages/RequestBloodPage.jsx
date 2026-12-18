@@ -37,7 +37,8 @@ export default function RequestBloodPage() {
     e.preventDefault();
     setSubmitting(true);
 
-    const requestId = "REQ-" + Math.floor(100000 + Math.random() * 900000);
+    let requestId = "REQ-" + Math.floor(100000 + Math.random() * 900000);
+    let alertedCount = 0;
 
     try {
       // Send to backend
@@ -50,6 +51,11 @@ export default function RequestBloodPage() {
       if (!res.ok) {
         throw new Error("Backend save failed, using local store");
       }
+
+      // The backend assigns the real request id; use it so the tracker finds the request
+      const data = await res.json().catch(() => ({}));
+      if (data.request?.requestId) requestId = data.request.requestId;
+      alertedCount = data.alertSummary?.alerted || 0;
     } catch {
       // Graceful local store for demo testing
       const existing = JSON.parse(localStorage.getItem("bds_requests") || "[]");
@@ -62,7 +68,12 @@ export default function RequestBloodPage() {
       localStorage.setItem("bds_requests", JSON.stringify(existing));
     }
 
-    showToast("Blood request submitted successfully! Automated matching started.", "success");
+    showToast(
+      alertedCount > 0
+        ? `Blood request submitted! ${alertedCount} compatible donor${alertedCount === 1 ? "" : "s"} alerted.`
+        : "Blood request submitted successfully! Automated matching started.",
+      "success"
+    );
     setSubmitting(false);
     navigate(`/user/track-request/${requestId}`);
   };

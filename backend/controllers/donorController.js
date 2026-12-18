@@ -3,44 +3,7 @@ const Donor = require("../models/Donor");
 const { isCompatible } = require("../utils/bloodCompatibility");
 const { calculateDistance } = require("../utils/distanceCalculator");
 
-const DEFAULT_DONORS = [
-  {
-    _id: "dn-1",
-    name: "Rahul Sharma",
-    bloodGroup: "O+",
-    city: "Nashik",
-    area: "College Road",
-    isAvailable: true,
-    donationCount: 6,
-    lastDonationDate: "2024-05-10",
-    phone: "9823012345",
-    location: { lat: 19.998, lng: 73.785 },
-  },
-  {
-    _id: "dn-2",
-    name: "Snehal Kulkarni",
-    bloodGroup: "A+",
-    city: "Nashik",
-    area: "Gangapur Road",
-    isAvailable: true,
-    donationCount: 4,
-    lastDonationDate: "2024-04-18",
-    phone: "9876543210",
-    location: { lat: 20.009, lng: 73.768 },
-  },
-  {
-    _id: "dn-3",
-    name: "Vikram Patil",
-    bloodGroup: "B+",
-    city: "Nashik",
-    area: "Panchavati",
-    isAvailable: true,
-    donationCount: 8,
-    lastDonationDate: "2024-03-22",
-    phone: "9822112233",
-    location: { lat: 20.015, lng: 73.801 },
-  },
-];
+const DEFAULT_DONORS = require("../data/defaultDonors");
 
 // Search donors with smart compatibility and distance ranking
 exports.getDonors = async (req, res, next) => {

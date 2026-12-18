@@ -32,6 +32,8 @@ const bloodRequestSchema = new mongoose.Schema(
     },
     assignedBloodBank: { type: mongoose.Schema.Types.ObjectId, ref: "BloodBank" },
     assignedDonor: { type: mongoose.Schema.Types.ObjectId, ref: "Donor" },
+    // Donors alerted about this request and how they responded (see services/alertService.js)
+    alerts: { type: [mongoose.Schema.Types.Mixed], default: [] },
   },
   { timestamps: true }
 );

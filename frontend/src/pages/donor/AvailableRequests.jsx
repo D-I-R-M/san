@@ -123,13 +123,13 @@ export default function AvailableRequests() {
     }
 
     try {
-      await fetch(`/api/requests/${reqId}`, {
-        method: "PUT",
+      await fetch(`/api/requests/${reqId}/respond`, {
+        method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token || "demo-jwt-token-123"}`,
         },
-        body: JSON.stringify({ status: "found" }),
+        body: JSON.stringify({ response: "accept" }),
       });
     } catch (e) {}
 

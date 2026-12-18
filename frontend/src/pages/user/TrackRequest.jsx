@@ -44,7 +44,14 @@ export default function TrackRequest() {
               contactPhone: r.contactPhone,
               matchedBank: r.assignedBloodBank?.name || "Nashik Red Cross Blood Centre",
               matchedBankPhone: r.assignedBloodBank?.phone || "0253-2578901",
-              assignedDonor: r.assignedDonor?.name ? `${r.assignedDonor.name} (Volunteer Donor)` : "2 Donors Notified nearby",
+              assignedDonor: r.acceptedDonors?.length
+                ? r.acceptedDonors.map((d) => `${d.name} (${d.bloodGroup})`).join(", ")
+                : r.assignedDonor?.name
+                ? `${r.assignedDonor.name} (Volunteer Donor)`
+                : r.alertStats?.alerted
+                ? "Waiting for a donor to accept"
+                : "2 Donors Notified nearby",
+              alertStats: r.alertStats || null,
               createdAt: r.createdAt || new Date().toISOString(),
             });
             setLoading(false);
@@ -193,6 +200,16 @@ export default function TrackRequest() {
                   {request.assignedDonor || "2 Donors Notified nearby"}
                 </span>
               </div>
+              {request.alertStats && request.alertStats.alerted > 0 && (
+                <div>
+                  <strong>Donor Alerts:</strong>{" "}
+                  <span style={{ fontWeight: 600 }}>
+                    {request.alertStats.alerted} alerted &middot;{" "}
+                    <span style={{ color: "var(--success)" }}>{request.alertStats.accepted} accepted</span> &middot;{" "}
+                    {request.alertStats.pending} waiting &middot; {request.alertStats.declined} declined
+                  </span>
+                </div>
+              )}
               <div>
                 <strong>Status Message:</strong>{" "}
                 <span style={{ color: "var(--success)", fontWeight: 600 }}>

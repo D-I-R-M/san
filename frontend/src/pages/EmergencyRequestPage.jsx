@@ -34,24 +34,13 @@ export default function EmergencyRequestPage() {
     e.preventDefault();
     setSubmitting(true);
 
-    const requestId = "EMERG-" + Math.floor(100000 + Math.random() * 900000);
+    let requestId = "EMERG-" + Math.floor(100000 + Math.random() * 900000);
+    let alertedCount = 0;
 
-    const emergencyReq = {
-      ...formData,
-      id: requestId,
-      requestId: requestId,
-      urgency: "emergency",
-      status: "matching",
-      isEmergency: true,
-      createdAt: new Date().toISOString(),
-    };
-
-    const existing = JSON.parse(localStorage.getItem("bds_requests") || "[]");
-    existing.unshift(emergencyReq);
-    localStorage.setItem("bds_requests", JSON.stringify(existing));
+    let saved = false;
 
     try {
-      await fetch("/api/requests", {
+      const res = await fetch("/api/requests", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -69,9 +58,38 @@ export default function EmergencyRequestPage() {
           clinicalReason: formData.condition,
         }),
       });
+      if (res.ok) {
+        // Use the id the backend assigned so the tracker can show live donor alerts
+        const data = await res.json().catch(() => ({}));
+        if (data.request?.requestId) {
+          requestId = data.request.requestId;
+          saved = true;
+        }
+        alertedCount = data.alertSummary?.alerted || 0;
+      }
     } catch (e) {}
 
-    showToast("EMERGENCY BROADCAST DISPATCHED TO ALL REGIONAL DONORS & BLOOD BANKS!", "error");
+    // Offline fallback: keep a local copy so the tracker still works without the backend
+    if (!saved) {
+      const existing = JSON.parse(localStorage.getItem("bds_requests") || "[]");
+      existing.unshift({
+        ...formData,
+        id: requestId,
+        requestId: requestId,
+        urgency: "emergency",
+        status: "matching",
+        isEmergency: true,
+        createdAt: new Date().toISOString(),
+      });
+      localStorage.setItem("bds_requests", JSON.stringify(existing));
+    }
+
+    showToast(
+      alertedCount > 0
+        ? `EMERGENCY SENT: ${alertedCount} compatible donor${alertedCount === 1 ? "" : "s"} alerted right now.`
+        : "EMERGENCY BROADCAST DISPATCHED TO ALL REGIONAL DONORS & BLOOD BANKS!",
+      "error"
+    );
     setSubmitting(false);
     navigate(`/user/track-request/${requestId}`);
   };
