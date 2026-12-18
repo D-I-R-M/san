@@ -33,6 +33,14 @@ app.use("/api/inventory", require("./routes/inventoryRoutes"));
 app.use("/api/admin", require("./routes/adminRoutes"));
 app.use("/api/chat", require("./routes/chatRoutes"));
 
+// Serve the built React frontend (single-service deployment, e.g. Render)
+const path = require("path");
+const distPath = path.join(__dirname, "../frontend/dist");
+app.use(express.static(distPath));
+app.get(/^(?!\/api).*/, (req, res) => {
+  res.sendFile(path.join(distPath, "index.html"));
+});
+
 // Fallback error handler
 app.use(errorHandler);
 
