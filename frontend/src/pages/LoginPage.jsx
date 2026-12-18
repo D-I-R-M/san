@@ -58,7 +58,7 @@ export default function LoginPage() {
 
   return (
     <div className="section-padding" style={{ minHeight: "80vh", display: "flex", alignItems: "center" }}>
-      <div className="container" style={{ maxWidth: "480px" }}>
+      <div className="container" style={{ maxWidth: "480px", width: "100%" }}>
         <div className="card" style={{ padding: "2.5rem", boxShadow: "var(--shadow-lg)" }}>
           <div style={{ textAlign: "center", marginBottom: "2rem" }}>
             <div style={{

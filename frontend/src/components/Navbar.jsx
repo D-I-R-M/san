@@ -81,7 +81,7 @@ export default function Navbar() {
             <div style={{ fontWeight: 800, fontSize: "1.2rem", color: "var(--secondary)", letterSpacing: "-0.5px" }}>
               Blood<span style={{ color: "var(--primary)" }}>Care</span>
             </div>
-            <div style={{ fontSize: "0.7rem", color: "var(--text-muted)", fontWeight: 600, letterSpacing: "0.5px" }}>
+            <div className="nav-tagline" style={{ fontSize: "0.7rem", color: "var(--text-muted)", fontWeight: 600, letterSpacing: "0.5px" }}>
               DONATION NETWORK
             </div>
           </div>
@@ -99,11 +99,12 @@ export default function Navbar() {
         </div>
 
         {/* Action CTAs */}
-        <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+        <div className="nav-actions" style={{ display: "flex", alignItems: "center", gap: "14px" }}>
           {/* Emergency Request Button */}
           <Link to="/emergency-request" className="btn btn-emergency btn-sm" style={{ display: "inline-flex" }}>
             <AlertOctagon size={16} />
-            <span>Emergency SOS</span>
+            <span className="sos-full">Emergency SOS</span>
+            <span className="sos-short">SOS</span>
           </Link>
 
           {/* User Logged In / Out */}
@@ -211,7 +212,7 @@ export default function Navbar() {
               <Link to="/login" className="btn btn-outline btn-sm desktop-login" style={{ display: "none" }}>
                 Sign In
               </Link>
-              <Link to="/register-donor" className="btn btn-primary btn-sm">
+              <Link to="/register-donor" className="btn btn-primary btn-sm nav-donor-cta">
                 Become a Donor
               </Link>
             </div>
@@ -275,6 +276,17 @@ export default function Navbar() {
           .desktop-login { display: inline-flex !important; }
           .user-text { display: block !important; }
           .mobile-toggle { display: none !important; }
+        }
+        .sos-short { display: none; }
+        /* Keep the header within the screen on phones so the page never scrolls sideways */
+        @media (max-width: 520px) {
+          .nav-tagline { display: none; }
+          .nav-donor-cta { display: none; } /* already in the mobile menu as Register */
+          .sos-full { display: none; }
+          .sos-short { display: inline; }
+          .nav-actions { gap: 6px !important; }
+          .nav-actions .btn { padding: 0.35rem 0.6rem; }
+          .nav-actions > div > button { padding: 4px 6px !important; gap: 4px !important; }
         }
         .dropdown-item:hover {
           background-color: var(--bg-subtle);
