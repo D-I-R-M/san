@@ -42,6 +42,9 @@ const DEFAULT_DONORS = [
   },
 ];
 
+// MongoDB documents have toObject(); the in-memory demo donors are already plain objects
+const plain = (d) => (typeof d.toObject === "function" ? d.toObject() : { ...d });
+
 // Search donors with smart compatibility and distance ranking
 exports.getDonors = async (req, res, next) => {
   try {
@@ -70,7 +73,7 @@ exports.getDonors = async (req, res, next) => {
       const userLng = parseFloat(lng);
       donors = donors.map((d) => {
         const dist = calculateDistance(userLat, userLng, d.location.lat, d.location.lng);
-        return { ...d.toObject(), distance: dist };
+        return { ...plain(d), distance: dist };
       });
 
       if (radius) {
@@ -83,7 +86,7 @@ exports.getDonors = async (req, res, next) => {
 
     // Protect donor privacy: mask phone number except last 4 digits
     const sanitized = donors.map((d) => {
-      const item = d.distance !== undefined ? d : d.toObject();
+      const item = d.distance !== undefined ? d : plain(d);
       const rawPhone = item.phone || "9823000000";
       return {
         ...item,

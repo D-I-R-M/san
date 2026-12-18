@@ -50,6 +50,20 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`[BloodCare Server]: Running in production on http://localhost:${PORT}`);
+});
+
+// Render's proxy keeps connections to this server open for reuse (up to ~75s). Node's default
+// idle timeout is only 5s, so the proxy ends up reusing connections Node has already closed,
+// which shows up as 502 Bad Gateway on later requests. Keep our timeouts longer than the proxy's.
+server.keepAliveTimeout = 120 * 1000;
+server.headersTimeout = 125 * 1000;
+
+// A stray error in one request must not take the whole service down (every request would then 502).
+process.on("unhandledRejection", (reason) => {
+  console.error("[Unhandled Rejection]:", reason);
+});
+process.on("uncaughtException", (err) => {
+  console.error("[Uncaught Exception]:", err);
 });
