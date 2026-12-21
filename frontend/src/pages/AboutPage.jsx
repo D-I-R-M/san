@@ -58,21 +58,6 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="card" style={{ padding: "2.5rem", backgroundColor: "var(--bg-subtle)" }}>
-          <h3 style={{ fontSize: "1.25rem", marginBottom: "1rem", color: "var(--secondary)" }}>
-            Technical Overview
-          </h3>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.5rem", fontSize: "0.925rem" }}>
-            <div>
-              <strong>Architecture:</strong> Model-View-Controller (MVC) + React SPA<br/>
-            </div>
-            <div>
-              <strong>Frontend:</strong> React 18, React Router v6, Leaflet Maps<br/>
-              <strong>Backend:</strong> Node.js, Express.js RESTful APIs<br/>
-              <strong>Database:</strong> MongoDB &amp; Mongoose Schemas<br/>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   );
