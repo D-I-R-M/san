@@ -5,12 +5,12 @@ import { Heart, Search, CheckCircle, ShieldCheck } from "lucide-react";
 import { BLOOD_GROUPS } from "../../utils/bloodCompatibility";
 
 const DEFAULT_DONORS = [
-  { id: "d-1", name: "Rahul Sharma", bloodGroup: "O+", city: "Nashik", phone: "9823012345", donations: 6, verified: true, available: true },
-  { id: "d-2", name: "Snehal Kulkarni", bloodGroup: "A+", city: "Nashik", phone: "9876543210", donations: 4, verified: true, available: true },
-  { id: "d-3", name: "Vikram Patil", bloodGroup: "B+", city: "Nashik", phone: "9822112233", donations: 8, verified: true, available: true },
-  { id: "d-4", name: "Dr. Ananya Deshmukh", bloodGroup: "O-", city: "Nashik", phone: "9850123456", donations: 11, verified: true, available: true },
-  { id: "d-5", name: "Amit Jadhav", bloodGroup: "AB+", city: "Nashik", phone: "9860987654", donations: 3, verified: false, available: false },
-  { id: "d-6", name: "Priyanka Roy", bloodGroup: "B-", city: "Nashik", phone: "9823998877", donations: 5, verified: true, available: true },
+  { id: "d-1", name: "Anushka Sharma", bloodGroup: "O+", city: "Nashik", phone: "9823012345", donations: 6, verified: true, available: true },
+  { id: "d-2", name: "Anupam Mittal", bloodGroup: "A+", city: "Itanagar", phone: "9876543210", donations: 4, verified: true, available: true },
+  { id: "d-3", name: "Vikram Patil", bloodGroup: "B+", city: "Nainital", phone: "9822112233", donations: 8, verified: true, available: true },
+  { id: "d-4", name: "Dr. Binay Kumar Pandey", bloodGroup: "O-", city: "Rudrapur", phone: "9850123456", donations: 11, verified: true, available: true },
+  { id: "d-5", name: "Arnesh Raina", bloodGroup: "AB+", city: "Nashik", phone: "9860987654", donations: 3, verified: false, available: false },
+  { id: "d-6", name: "Priyanka Reddy", bloodGroup: "B-", city: "Haldwani", phone: "9823998877", donations: 5, verified: true, available: true },
 ];
 
 export default function ManageDonors() {
