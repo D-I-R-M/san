@@ -130,17 +130,6 @@ export default function Footer() {
               <li><Link to="/faq" style={{ color: "#94A3B8" }}>Frequently Asked Questions</Link></li>
               <li><Link to="/contact" style={{ color: "#94A3B8" }}>Contact & Grievances</Link></li>
             </ul>
-            <div style={{
-              marginTop: "1.2rem",
-              padding: "10px 12px",
-              background: "#1E293B",
-              borderRadius: "8px",
-              fontSize: "0.8rem",
-              lineHeight: 1.4
-            }}>
-              <strong>Web Technology College Project</strong>
-              <div style={{ color: "#64748B", marginTop: "2px" }}>B.Tech / B.E. Computer Science & IT</div>
-            </div>
           </div>
         </div>
 
