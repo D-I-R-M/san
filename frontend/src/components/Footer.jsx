@@ -1,6 +1,7 @@
 ﻿import React from "react";
 import { Link } from "react-router-dom";
-import { Droplet, Phone, Mail, MapPin, Heart, ShieldAlert } from "lucide-react";
+import LogoMark from "./Logo";
+import { Phone, Mail, MapPin, Heart, ShieldAlert } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -59,18 +60,7 @@ export default function Footer() {
           {/* Col 1: Brand & Purpose */}
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "1rem" }}>
-              <div style={{
-                background: "var(--primary)",
-                width: "36px",
-                height: "36px",
-                borderRadius: "8px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "#ffffff"
-              }}>
-                <Droplet size={20} fill="#ffffff" />
-              </div>
+              <LogoMark size={38} />
               <div style={{ fontWeight: 800, fontSize: "1.25rem", color: "#ffffff" }}>
                 Blood<span style={{ color: "var(--primary)" }}>Care</span>
               </div>

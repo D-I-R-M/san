@@ -2,7 +2,8 @@
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
-import { LogIn, Droplet, Shield, Lock, Mail, User } from "lucide-react";
+import { LogIn, Shield, Lock, Mail, User } from "lucide-react";
+import LogoMark from "../components/Logo";
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -61,18 +62,8 @@ export default function LoginPage() {
       <div className="container" style={{ maxWidth: "480px", width: "100%" }}>
         <div className="card" style={{ padding: "2.5rem", boxShadow: "var(--shadow-lg)" }}>
           <div style={{ textAlign: "center", marginBottom: "2rem" }}>
-            <div style={{
-              background: "var(--primary)",
-              color: "#ffffff",
-              width: "50px",
-              height: "50px",
-              borderRadius: "12px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              margin: "0 auto 1rem auto"
-            }}>
-              <Droplet size={28} fill="#ffffff" />
+            <div style={{ display: "flex", justifyContent: "center", margin: "0 auto 1rem auto" }}>
+              <LogoMark size={56} />
             </div>
             <h1 style={{ fontSize: "1.6rem", color: "var(--secondary)", marginBottom: "0.25rem" }}>
               Sign In to BloodCare

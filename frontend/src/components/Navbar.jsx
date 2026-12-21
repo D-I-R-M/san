@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import LogoMark from "./Logo";
 import { 
   Heart, 
-  Droplet, 
   Menu, 
   X, 
   User, 
@@ -65,18 +65,7 @@ export default function Navbar() {
       }}>
         {/* Logo */}
         <Link to="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
-          <div style={{
-            background: "var(--primary)",
-            width: "42px",
-            height: "42px",
-            borderRadius: "10px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            color: "#ffffff"
-          }}>
-            <Droplet size={26} fill="#ffffff" />
-          </div>
+          <LogoMark size={44} />
           <div>
             <div style={{ fontWeight: 800, fontSize: "1.2rem", color: "var(--secondary)", letterSpacing: "-0.5px" }}>
               Blood<span style={{ color: "var(--primary)" }}>Care</span>
