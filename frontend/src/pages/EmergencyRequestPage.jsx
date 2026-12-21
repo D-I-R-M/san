@@ -27,8 +27,25 @@ export default function EmergencyRequestPage() {
 
   const [submitting, setSubmitting] = useState(false);
 
+  // Fields last filled by AI (highlighted until edited) and the form as it was before, for Undo
+  const [aiFilled, setAiFilled] = useState([]);
+  const [beforeAi, setBeforeAi] = useState(null);
+
+  const handleAiFill = (fields) => {
+    setBeforeAi(formData);
+    setFormData((prev) => ({ ...prev, ...fields }));
+    setAiFilled(Object.keys(fields));
+  };
+
+  const handleAiUndo = () => {
+    if (beforeAi) setFormData(beforeAi);
+    setBeforeAi(null);
+    setAiFilled([]);
+  };
+
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+    setAiFilled((list) => list.filter((n) => n !== e.target.name));
   };
 
   const handleSubmit = async (e) => {
@@ -117,9 +134,9 @@ export default function EmergencyRequestPage() {
           </div>
         </div>
 
-        <AiRequestFill onFill={(fields) => setFormData((prev) => ({ ...prev, ...fields }))} />
+        <AiRequestFill onFill={handleAiFill} onUndo={handleAiUndo} />
 
-        <form onSubmit={handleSubmit} className="card" style={{ padding: "2.5rem", border: "2px solid #FECACA" }}>
+        <form onSubmit={handleSubmit} data-ai-filled={aiFilled.join(" ")} className="card" style={{ padding: "2.5rem", border: "2px solid #FECACA" }}>
           <div className="grid-2">
             <div className="form-group">
               <label className="form-label" style={{ color: "#991B1B" }}>Patient Name *</label>

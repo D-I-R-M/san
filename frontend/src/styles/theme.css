@@ -554,3 +554,19 @@ textarea.form-control {
   justify-content: center;
 }
 .chat-input-row button:disabled { background: var(--text-light); cursor: not-allowed; }
+
+/* ---------- Fields filled by AI fast fill (until the user edits them) ---------- */
+[data-ai-filled~="patientName"] [name="patientName"],
+[data-ai-filled~="bloodGroup"] [name="bloodGroup"],
+[data-ai-filled~="unitsRequired"] [name="unitsRequired"],
+[data-ai-filled~="emergencyPriority"] [name="emergencyPriority"],
+[data-ai-filled~="hospitalName"] [name="hospitalName"],
+[data-ai-filled~="icuWard"] [name="icuWard"],
+[data-ai-filled~="contactPhone"] [name="contactPhone"],
+[data-ai-filled~="hospitalCity"] [name="hospitalCity"],
+[data-ai-filled~="condition"] [name="condition"] {
+  background-color: var(--success-bg) !important;
+  border-color: var(--success) !important;
+  box-shadow: 0 0 0 2px var(--success-border);
+  transition: background-color 0.3s, border-color 0.3s;
+}
