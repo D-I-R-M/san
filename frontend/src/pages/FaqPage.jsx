@@ -27,7 +27,7 @@ export default function FaqPage() {
     },
     {
       q: "What should I do in an extreme life-threatening transfusion emergency?",
-      a: "Use our dedicated 'Emergency SOS' request button or call the 24/7 National Emergency Blood Hotline at 1800-11-9999. Emergency requests are visually highlighted in blood bank portals and trigger high-priority alerts to on-call donors.",
+      a: "Use our dedicated 'Emergency SOS' request button or call the 24/7 National Emergency Blood Helpline at +91 90580 67550 or +91 80778 87329. Emergency requests are visually highlighted in blood bank portals and trigger high-priority alerts to on-call donors.",
     },
   ];
 

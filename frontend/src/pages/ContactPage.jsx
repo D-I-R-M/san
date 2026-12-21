@@ -34,10 +34,10 @@ export default function ContactPage() {
                 For immediate life-threatening emergency blood requisitions, call our dispatch center:
               </p>
               <div style={{ fontSize: "1.4rem", fontWeight: 800, color: "var(--primary)" }}>
-                1800-11-9999
+                +91 90580 67550
               </div>
-              <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--secondary)", marginTop: "4px" }}>
-                +91 98230 12345
+              <div style={{ fontSize: "1.4rem", fontWeight: 800, color: "var(--primary)", marginTop: "4px" }}>
+                +91 80778 87329
               </div>
             </div>
 

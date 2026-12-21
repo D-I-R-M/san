@@ -30,7 +30,7 @@ export default function Footer() {
               <span style={{ fontWeight: 800, fontSize: "1.05rem", textTransform: "uppercase", letterSpacing: "0.5px" }}>
                 24/7 National Emergency Blood Helpline:
               </span>{" "}
-              <strong style={{ fontSize: "1.2rem", letterSpacing: "1px" }}>1800-11-9999 / +91 98230 12345</strong>
+              <strong style={{ fontSize: "1.2rem", letterSpacing: "1px" }}>+91 90580 67550 / +91 80778 87329</strong>
             </div>
           </div>
           <Link

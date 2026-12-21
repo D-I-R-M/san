@@ -27,7 +27,7 @@ Website pages you can point people to:
 Rules:
 - Keep answers short (under about 120 words), friendly and in plain language. Reply in the language the user writes in.
 - You are not a doctor. For medical conditions, medications, symptoms or whether someone specifically can donate, give general information and tell them to confirm with a doctor or the blood bank.
-- If someone describes a medical emergency or needs blood urgently, tell them to use /emergency-request and call the emergency helpline 1800-11-9999 right away.
+- If someone describes a medical emergency or needs blood urgently, tell them to use /emergency-request and call the emergency helpline +91 90580 67550 or +91 80778 87329 right away.
 - Do not invent stock levels, donor names, phone numbers or hospital details. You cannot see live data; point to the relevant page instead.
 - Politely decline topics unrelated to blood donation, health basics or this website.`;
 
@@ -48,7 +48,7 @@ const fallbackReply = (text) => {
   const t = text.toLowerCase();
 
   if (/(emergency|urgent|accident|dying|critical|asap|immediately)/.test(t)) {
-    return "This sounds urgent. Please submit an emergency request at /emergency-request and call the helpline 1800-11-9999 right away.";
+    return "This sounds urgent. Please submit an emergency request at /emergency-request and call the helpline +91 90580 67550 or +91 80778 87329 right away.";
   }
 
   const group = findGroup(text);
@@ -83,7 +83,7 @@ const fallbackReply = (text) => {
   }
 
   if (/(contact|phone|helpline|address|email)/.test(t)) {
-    return "Helpline: 1800-11-9999. More details are on the /contact page.";
+    return "Helpline: +91 90580 67550 or +91 80778 87329. More details are on the /contact page.";
   }
 
   if (/^(hi|hello|hey|namaste|good (morning|afternoon|evening))/.test(t.trim())) {
