@@ -58,7 +58,8 @@ exports.createRequest = async (req, res, next) => {
     const requestObj = {
       requestId,
       userId: req.user ? req.user._id : undefined,
-      patientName,
+      // Optional on the emergency form: the patient's name may not be known yet
+      patientName: (typeof patientName === "string" && patientName.trim()) || "Not provided",
       bloodGroup,
       unitsRequired: unitsRequired || 1,
       hospitalName,

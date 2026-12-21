@@ -54,8 +54,12 @@ export default function EmergencyRequestPage() {
 
     const requestId = "EMERG-" + Math.floor(100000 + Math.random() * 900000);
 
+    // Patient name is optional in an emergency
+    const patientName = formData.patientName.trim() || "Not provided";
+
     const emergencyReq = {
       ...formData,
+      patientName,
       id: requestId,
       requestId: requestId,
       urgency: "emergency",
@@ -75,7 +79,7 @@ export default function EmergencyRequestPage() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          patientName: formData.patientName,
+          patientName,
           bloodGroup: formData.bloodGroup,
           unitsRequired: parseInt(formData.unitsRequired, 10),
           hospitalName: formData.hospitalName,
@@ -139,14 +143,13 @@ export default function EmergencyRequestPage() {
         <form onSubmit={handleSubmit} data-ai-filled={aiFilled.join(" ")} className="card" style={{ padding: "2.5rem", border: "2px solid #FECACA" }}>
           <div className="grid-2">
             <div className="form-group">
-              <label className="form-label" style={{ color: "#991B1B" }}>Patient Name *</label>
+              <label className="form-label" style={{ color: "#991B1B" }}>Patient Name<span style={{ color: "var(--text-muted)", fontWeight: 500 }}> (optional)</span></label>
               <input
                 type="text"
                 name="patientName"
                 value={formData.patientName}
                 onChange={handleChange}
-                placeholder="Critical patient full name"
-                required
+                placeholder="If known"
                 className="form-control"
                 style={{ borderColor: "#FECACA" }}
               />
@@ -184,7 +187,7 @@ export default function EmergencyRequestPage() {
             </div>
 
             <div className="form-group">
-              <label className="form-label" style={{ color: "#991B1B" }}>Required Timeline *</label>
+              <label className="form-label" style={{ color: "#991B1B" }}>Required Timeline<span style={{ color: "var(--text-muted)", fontWeight: 500 }}> (optional)</span></label>
               <select
                 name="emergencyPriority"
                 value={formData.emergencyPriority}
@@ -213,14 +216,13 @@ export default function EmergencyRequestPage() {
             </div>
 
             <div className="form-group">
-              <label className="form-label" style={{ color: "#991B1B" }}>Ward / Bed / ICU Number *</label>
+              <label className="form-label" style={{ color: "#991B1B" }}>Ward / Bed / ICU Number<span style={{ color: "var(--text-muted)", fontWeight: 500 }}> (optional)</span></label>
               <input
                 type="text"
                 name="icuWard"
                 value={formData.icuWard}
                 onChange={handleChange}
                 placeholder="e.g. ICU Bed 4 / Emergency OT 2"
-                required
                 className="form-control"
               />
             </div>
@@ -255,14 +257,13 @@ export default function EmergencyRequestPage() {
           </div>
 
           <div className="form-group">
-            <label className="form-label" style={{ color: "#991B1B" }}>Emergency Medical Condition *</label>
+            <label className="form-label" style={{ color: "#991B1B" }}>Emergency Medical Condition<span style={{ color: "var(--text-muted)", fontWeight: 500 }}> (optional)</span></label>
             <input
               type="text"
               name="condition"
               value={formData.condition}
               onChange={handleChange}
               placeholder="e.g. Severe Road Trauma / Postpartum Hemorrhage / Emergency C-Section"
-              required
               className="form-control"
             />
           </div>

@@ -227,8 +227,8 @@ const parseRequestText = (input) => {
     priority: findPriority(text),
   };
 
+  // Only the fields the emergency form requires
   const missing = [];
-  if (!result.patientName) missing.push("patient name");
   if (result.bloodGroup === "UNKNOWN") missing.push("blood group");
   if (!result.unitsRequired) missing.push("units");
   if (!result.hospitalName) missing.push("hospital");
