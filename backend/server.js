@@ -36,6 +36,7 @@ app.use("/api/blood-banks", require("./routes/bloodBankRoutes"));
 app.use("/api/inventory", require("./routes/inventoryRoutes"));
 app.use("/api/admin", require("./routes/adminRoutes"));
 app.use("/api/chat", require("./routes/chatRoutes"));
+app.use("/api/ai", require("./routes/aiRoutes"));
 
 // Serve the built React frontend (single-service deployment, e.g. Render)
 const path = require("path");

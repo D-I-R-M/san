@@ -1,6 +1,7 @@
 ﻿import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { CheckCircle2, AlertTriangle, XCircle, Info, ArrowRight, RotateCcw, ShieldAlert } from "lucide-react";
+import AiEligibilityCard from "../components/ai/AiEligibilityCard";
 
 export default function EligibilityCheckerPage() {
   const [formData, setFormData] = useState({
@@ -279,6 +280,8 @@ export default function EligibilityCheckerPage() {
             </div>
           </div>
         )}
+
+        <AiEligibilityCard />
       </div>
     </div>
   );

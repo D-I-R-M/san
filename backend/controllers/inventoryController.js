@@ -159,3 +159,14 @@ exports.updateStock = async (req, res, next) => {
     next(err);
   }
 };
+// Stock per blood group, for the AI insights report (works with or without MongoDB)
+exports.getInventorySnapshot = async () => {
+  const rows = mongoose.connection.readyState === 1 ? await BloodInventory.find() : inMemoryInventory;
+  const byGroup = {};
+  for (const r of rows) {
+    const g = (byGroup[r.bloodGroup] = byGroup[r.bloodGroup] || { bloodGroup: r.bloodGroup, availableUnits: 0, reservedUnits: 0 });
+    g.availableUnits += r.availableUnits || 0;
+    g.reservedUnits += r.reservedUnits || 0;
+  }
+  return Object.values(byGroup);
+};

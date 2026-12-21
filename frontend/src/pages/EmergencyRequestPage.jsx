@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useLocation } from "../context/LocationContext";
 import { useToast } from "../context/ToastContext";
+import AiRequestFill from "../components/ai/AiRequestFill";
 import { BLOOD_GROUPS } from "../utils/bloodCompatibility";
 import { AlertOctagon, PhoneCall, Zap, Clock, ShieldAlert, CheckCircle2 } from "lucide-react";
 
@@ -115,6 +116,8 @@ export default function EmergencyRequestPage() {
             </p>
           </div>
         </div>
+
+        <AiRequestFill onFill={(fields) => setFormData((prev) => ({ ...prev, ...fields }))} />
 
         <form onSubmit={handleSubmit} className="card" style={{ padding: "2.5rem", border: "2px solid #FECACA" }}>
           <div className="grid-2">

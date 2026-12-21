@@ -1,5 +1,6 @@
 ﻿import React from "react";
 import { Download, Printer, TrendingUp, BarChart2, CheckCircle2, ShieldCheck } from "lucide-react";
+import AiInsightsCard from "../../components/ai/AiInsightsCard";
 
 export default function SystemReports() {
   const monthlyTrends = [
@@ -51,6 +52,9 @@ export default function SystemReports() {
             <div style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>Ready on-call across 12 sectors</div>
           </div>
         </div>
+
+        {/* AI briefing from live data */}
+        <AiInsightsCard />
 
         {/* Table 1: Monthly Trends */}
         <div className="card" style={{ padding: "1.75rem", marginBottom: "2.5rem" }}>

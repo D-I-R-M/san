@@ -166,3 +166,12 @@ exports.updateRequestStatus = async (req, res, next) => {
     next(err);
   }
 };
+// Open (not completed) requests, for the AI insights report (works with or without MongoDB)
+exports.getOpenRequestSnapshot = async () => {
+  const fields = ["bloodGroup", "unitsRequired", "urgency", "isEmergency", "status"];
+  const rows =
+    mongoose.connection.readyState === 1
+      ? await BloodRequest.find({ status: { $ne: "completed" } }).select(fields.join(" ")).limit(500)
+      : inMemoryRequests.filter((r) => r.status !== "completed");
+  return rows.map((r) => Object.fromEntries(fields.map((f) => [f, r[f]])));
+};

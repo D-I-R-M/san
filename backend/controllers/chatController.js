@@ -1,8 +1,8 @@
 const { COMPATIBILITY } = require("../utils/bloodCompatibility");
+const { askText, describeError } = require("../services/ai");
 
 const MAX_MESSAGES = 10;
 const MAX_CHARS = 1000;
-const MODEL = process.env.CHAT_MODEL || "claude-haiku-5-5";
 
 const SYSTEM_PROMPT = `You are BloodCare Assistant, the helper chatbot on the BloodCare blood donation website (Nashik, India).
 
@@ -93,44 +93,6 @@ const fallbackReply = (text) => {
   return "I can help with donor eligibility, blood group compatibility, the donation process and finding your way around the site. Try asking, for example, \"Can O+ donate to A+?\" or \"Am I eligible to donate?\"";
 };
 
-// ---------- Claude call ----------
-
-const askClaude = async (messages) => {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 20000);
-  try {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "x-api-key": process.env.ANTHROPIC_API_KEY,
-        "anthropic-version": "2023-06-01",
-      },
-      body: JSON.stringify({
-        model: MODEL,
-        max_tokens: 400,
-        system: SYSTEM_PROMPT,
-        messages,
-      }),
-      signal: controller.signal,
-    });
-    if (!res.ok) {
-      const detail = await res.text();
-      throw new Error(`Anthropic API ${res.status}: ${detail.slice(0, 200)}`);
-    }
-    const data = await res.json();
-    const text = (data.content || [])
-      .filter((b) => b.type === "text")
-      .map((b) => b.text)
-      .join("\n")
-      .trim();
-    if (!text) throw new Error("Empty response from model");
-    return text;
-  } finally {
-    clearTimeout(timer);
-  }
-};
-
 // ---------- Simple in-memory rate limit (per IP) ----------
 
 const WINDOW_MS = 60 * 1000;
@@ -173,13 +135,11 @@ exports.chat = async (req, res, next) => {
 
     const lastUser = messages[messages.length - 1].content;
 
-    if (process.env.ANTHROPIC_API_KEY) {
-      try {
-        const reply = await askClaude(messages);
-        return res.json({ success: true, reply, source: "claude" });
-      } catch (err) {
-        console.warn(`[Chat]: Claude request failed, using offline answers. ${err.message}`);
-      }
+    try {
+      const reply = await askText({ system: SYSTEM_PROMPT, messages, effort: "low" });
+      return res.json({ success: true, reply, source: "claude" });
+    } catch (err) {
+      console.warn(`[Chat]: using offline answers (${describeError(err)})`);
     }
 
     res.json({ success: true, reply: fallbackReply(lastUser), source: "offline" });
