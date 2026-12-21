@@ -10,7 +10,7 @@ export default function AboutPage() {
           <span className="section-subtitle">Our Purpose</span>
           <h1 className="section-title">About BloodCare Management System</h1>
           <p className="section-desc">
-            A comprehensive Web Technology college project solving real-world blood supply deficits and streamlining emergency transfusion coordination.
+            A comprehensive full-stack platform solving real-world blood supply deficits and streamlining emergency transfusion coordination.
           </p>
         </div>
 
@@ -51,7 +51,7 @@ export default function AboutPage() {
             <div style={{ background: "var(--success-bg)", color: "var(--success)", width: "48px", height: "48px", borderRadius: "10px", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "1rem" }}>
               <Award size={24} />
             </div>
-            <h3 style={{ fontSize: "1.15rem", marginBottom: "0.5rem" }}>Academic Excellence</h3>
+            <h3 style={{ fontSize: "1.15rem", marginBottom: "0.5rem" }}>Modern Technology</h3>
             <p style={{ fontSize: "0.875rem", color: "var(--text-muted)", lineHeight: 1.6 }}>
               Architected to industry software standards: React.js, Express REST APIs, MongoDB Mongoose, and OpenStreetMap.
             </p>
@@ -60,12 +60,10 @@ export default function AboutPage() {
 
         <div className="card" style={{ padding: "2.5rem", backgroundColor: "var(--bg-subtle)" }}>
           <h3 style={{ fontSize: "1.25rem", marginBottom: "1rem", color: "var(--secondary)" }}>
-            College Viva & Project Credits
+            Technical Overview
           </h3>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.5rem", fontSize: "0.925rem" }}>
             <div>
-              <strong>Course:</strong> Web Technology Laboratory<br/>
-              <strong>Branch:</strong> Computer Science and Engineering<br/>
               <strong>Architecture:</strong> Model-View-Controller (MVC) + React SPA<br/>
             </div>
             <div>

@@ -119,14 +119,14 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Col 4: Quick Portals & College Info */}
+          {/* Col 4: Quick Portals & Info */}
           <div>
             <h4 style={{ color: "#ffffff", fontSize: "1rem", marginBottom: "1.2rem", fontWeight: 700 }}>
-              Portals & College Info
+              Portals & Info
             </h4>
             <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.9rem" }}>
               <li><Link to="/login" style={{ color: "#94A3B8" }}>Sign In to Portal</Link></li>
-              <li><Link to="/about" style={{ color: "#94A3B8" }}>About This Project</Link></li>
+              <li><Link to="/about" style={{ color: "#94A3B8" }}>About Us</Link></li>
               <li><Link to="/faq" style={{ color: "#94A3B8" }}>Frequently Asked Questions</Link></li>
               <li><Link to="/contact" style={{ color: "#94A3B8" }}>Contact & Grievances</Link></li>
             </ul>
@@ -145,7 +145,7 @@ export default function Footer() {
           fontSize: "0.825rem"
         }}>
           <div>
-            &copy; {new Date().getFullYear()} BloodCare Management System. Built for academic demonstration.
+            &copy; {new Date().getFullYear()} BloodCare Management System.
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "6px", color: "#64748B" }}>
             <ShieldAlert size={14} />

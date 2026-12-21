@@ -9,7 +9,7 @@ const connectDB = async () => {
     console.log(`[MongoDB Connected]: ${conn.connection.host}`);
   } catch (error) {
     console.warn(`[MongoDB Warning]: Could not connect to local MongoDB (${error.message}).`);
-    console.warn(`[Notice]: Backend running in resilient mode with in-memory demo fallback for college viva.`);
+    console.warn(`[Notice]: Backend running in resilient mode with in-memory demo fallback.`);
   }
 };
 

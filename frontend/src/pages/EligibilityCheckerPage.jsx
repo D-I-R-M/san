@@ -113,7 +113,7 @@ export default function EligibilityCheckerPage() {
         <div className="alert alert-info" style={{ marginBottom: "2rem" }}>
           <ShieldAlert size={22} style={{ flexShrink: 0 }} />
           <div>
-            <strong>College Project Medical Disclaimer:</strong> This automated tool provides preliminary guidance based on National Blood Transfusion Council guidelines. Final donation clearance is always conducted on-site by a licensed medical officer (hemoglobin test, blood pressure, and mini-physical).
+            <strong>Medical Disclaimer:</strong> This automated tool provides preliminary guidance based on National Blood Transfusion Council guidelines. Final donation clearance is always conducted on-site by a licensed medical officer (hemoglobin test, blood pressure, and mini-physical).
           </div>
         </div>
 

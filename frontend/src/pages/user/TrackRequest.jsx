@@ -203,12 +203,12 @@ export default function TrackRequest() {
           </div>
         </div>
 
-        {/* Viva Demonstration Control: Advance Status Stepper */}
+        {/* Demo control: advance status stepper */}
         <div className="card" style={{ padding: "1.5rem", backgroundColor: "var(--bg-subtle)", border: "1px dashed var(--primary)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
             <div>
               <strong style={{ color: "var(--secondary)", display: "block" }}>
-                College Project Viva Demonstration:
+                Demo Controls:
               </strong>
               <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>
                 Simulate full real-time lifecycle progression of this transfusion request.

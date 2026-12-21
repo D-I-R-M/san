@@ -50,7 +50,7 @@ export default function LoginPage() {
     }
   };
 
-  // Quick Demo Account Clicker for College Viva Demonstration
+  // Quick demo account clicker
   const handleQuickLogin = (demoEmail) => {
     setEmail(demoEmail);
     setPassword("password123");
@@ -121,7 +121,7 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {/* College Viva One-Click Demo Credentials */}
+          {/* One-click demo credentials */}
           <div style={{
             marginTop: "2rem",
             padding: "1rem",
@@ -130,7 +130,7 @@ export default function LoginPage() {
             border: "1px dashed var(--border-color)"
           }}>
             <div style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--secondary)", textTransform: "uppercase", marginBottom: "8px", textAlign: "center" }}>
-              Quick Viva Demo Logins (Password: password123)
+              Demo Logins (Password: password123)
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px" }}>
               <button

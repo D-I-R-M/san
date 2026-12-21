@@ -35,7 +35,7 @@ export const LocationProvider = ({ children }) => {
     try {
       const response = await fetch(
         `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=10`,
-        { headers: { "User-Agent": "BloodDonationSystemCollegeApp/1.0" } }
+        { headers: { "User-Agent": "BloodCareApp/1.0" } }
       );
       if (response.ok) {
         const data = await response.json();
